@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointment System</title>
+</head>
+<body>
+
+<nav>
+  <a href="{% url 'help' %}">How to Use</a>
+  <a href="{% url 'appointment_list' %}">Appointments</a> |
+  <a href="{% url 'patient_list' %}">Patients</a> |
+  <a href="{% url 'doctor_list' %}">Doctors</a> |
+</nav>
+
+<hr>
+
+{% block content %}{% endblock %}
+
+</body>
+</html>

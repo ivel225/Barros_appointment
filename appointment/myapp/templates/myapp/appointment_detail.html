@@ -1,0 +1,19 @@
+{% extends "myapp/base.html" %}
+
+{% block content %}
+<h2>Appointment Details</h2>
+
+<p><b>Patient:</b> {{ object.patient }}</p>
+<p><b>Doctor:</b> {{ object.doctor }}</p>
+<p><b>Date & Time:</b> {{ object.appointment_datetime }}</p>
+<p><b>Reason:</b> {{ object.reason }}</p>
+<p><b>Status:</b> {{ object.status }}</p>
+<p><b>Remarks:</b></p>
+<p>{{ object.remarks|linebreaks }}</p>
+
+<p>
+  <a href="{% url 'appointment_update' object.pk %}">Edit</a> |
+  <a href="{% url 'appointment_delete' object.pk %}">Delete</a> |
+  <a href="{% url 'appointment_list' %}">Back</a>
+</p>
+{% endblock %}

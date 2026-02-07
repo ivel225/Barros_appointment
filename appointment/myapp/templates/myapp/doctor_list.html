@@ -1,0 +1,32 @@
+{% extends "myapp/base.html" %}
+{% block content %}
+<h2>Doctors</h2>
+
+<p><a href="{% url 'doctor_create' %}">➕ Add Doctor</a></p>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Specialization</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+
+  {% for d in object_list %}
+  <tr>
+    <td>{{ d.id }}</td>
+    <td>{{ d.last_name }}, {{ d.first_name }}</td>
+    <td>{{ d.specialization }}</td>
+    <td>{{ d.status }}</td>
+    <td>
+      <a href="{% url 'doctor_detail' d.pk %}">View</a> |
+      <a href="{% url 'doctor_update' d.pk %}">Edit</a> |
+      <a href="{% url 'doctor_delete' d.pk %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No doctors yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

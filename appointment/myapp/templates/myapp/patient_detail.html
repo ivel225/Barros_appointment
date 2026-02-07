@@ -1,0 +1,31 @@
+{% extends "myapp/base.html" %}
+
+{% block content %}
+<h2>Patient Details</h2>
+
+<p><b>Name:</b> {{ object.last_name }}, {{ object.first_name }}</p>
+<p><b>Gender:</b> {{ object.gender }}</p>
+<p><b>Birth Date:</b> {{ object.birth_date }}</p>
+<p><b>Contact:</b> {{ object.contact_no }}</p>
+<p><b>Email:</b> {{ object.email }}</p>
+<p><b>Address:</b> {{ object.address }}</p>
+
+<hr>
+
+<h3>Appointments</h3>
+<ul>
+  {% for a in object.appointment_set.all %}
+    <li>
+      {{ a.appointment_datetime }} — {{ a.doctor }} ({{ a.status }})
+    </li>
+  {% empty %}
+    <li>No appointments yet.</li>
+  {% endfor %}
+</ul>
+
+<p>
+  <a href="{% url 'patient_update' object.pk %}">Edit</a> |
+  <a href="{% url 'patient_delete' object.pk %}">Delete</a> |
+  <a href="{% url 'patient_list' %}">Back</a>
+</p>
+{% endblock %}

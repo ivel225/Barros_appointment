@@ -1,0 +1,56 @@
+{% extends "myapp/base.html" %}
+
+{% block content %}
+<h2>How to Use the Appointment System</h2>
+
+<h3>A. Open the System</h3>
+<ol>
+  <li>Open the system in your browser.</li>
+  <li>Use the navigation links: Appointments, Patients, Doctors.</li>
+</ol>
+
+<h3>B. Add a Patient</h3>
+<ol>
+  <li>Click <b>Patients</b>.</li>
+  <li>Click <b>Add Patient</b>.</li>
+  <li>Fill in the patient information.</li>
+  <li>Click <b>Save</b>.</li>
+</ol>
+
+<h3>C. Add a Doctor</h3>
+<ol>
+  <li>Click <b>Doctors</b>.</li>
+  <li>Click <b>Add Doctor</b>.</li>
+  <li>Fill in the doctor information.</li>
+  <li>Click <b>Save</b>.</li>
+</ol>
+
+<h3>D. Create an Appointment</h3>
+<p><b>Important:</b> You must add at least one Patient and one Doctor first.</p>
+<ol>
+  <li>Click <b>Appointments</b>.</li>
+  <li>Click <b>Add Appointment</b>.</li>
+  <li>Select a <b>Patient</b> and a <b>Doctor</b> from the dropdown.</li>
+  <li>Enter the <b>Appointment Date & Time</b>.</li>
+  <li>Enter the <b>Reason</b> (optional).</li>
+  <li>Select the <b>Status</b> (Booked / Completed / Cancelled).</li>
+  <li>Add <b>Remarks</b> if needed.</li>
+  <li>Click <b>Save</b>.</li>
+</ol>
+
+<h3>E. View / Edit / Delete Records</h3>
+<ul>
+  <li>Click <b>View</b> to see full details.</li>
+  <li>Click <b>Edit</b> to update information, then click <b>Save</b>.</li>
+  <li>Click <b>Delete</b> to remove a record, then confirm deletion.</li>
+</ul>
+
+<h3>F. Recommended Workflow</h3>
+<ol>
+  <li>Add Doctors</li>
+  <li>Add Patients</li>
+  <li>Create Appointments</li>
+  <li>Update status (Booked → Completed/Cancelled)</li>
+</ol>
+
+{% endblock %}
